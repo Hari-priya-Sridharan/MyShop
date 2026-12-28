@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: My Shop API
+  version: 1.0.0
+paths:
+  /orders/{id}/total:
+    get:
+      tags: [Orders]
+      operationId: getOrderTotal
+      summary: Get the total for an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The order total
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderTotal'
+components:
+  schemas:
+    OrderTotal:
+      type: object
+      required: [orderId, total]
+      properties:
+        orderId:
+          type: integer
+        total:
+          type: integer
